@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Electronics & Communication Engineering Book Catalogue</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Verdana', sans-serif;
+            background: linear-gradient(to bottom, #1a1a1a, #4d4d4d);
+            color: #d3d3d3;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            padding: 15px;
+            margin: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 900px;
+            box-sizing: border-box;
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .main-content:hover {
+            transform: translateY(-3px);
+        }
+
+        .main-content h3 {
+            font-family: 'Verdana', sans-serif;
+            font-size: 18px;
+            font-weight: normal;
+            color: #ffffff;
+            margin: 0 0 12px;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .book-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .book-card h4 {
+            font-family: 'Verdana', sans-serif;
+            font-size: 14px;
+            font-weight: normal;
+            margin: 0 0 8px;
+            color: #ffffff;
+        }
+
+        .book-card p {
+            font-family: 'Verdana', sans-serif;
+            font-size: 12px;
+            margin: 4px 0;
+            color: #d3d3d3;
+        }
+
+        .book-card a {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #d3d3d3;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-family: 'Verdana', sans-serif;
+            font-size: 12px;
+            font-weight: normal;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        .book-card a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .book-card a:focus {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 12px;
+                margin: 8px;
+                max-width: 100%;
+            }
+
+            .main-content h3 {
+                font-size: 16px;
+            }
+
+            .book-card h4 {
+                font-size: 13px;
+            }
+
+            .book-card p {
+                font-size: 11px;
+            }
+
+            .book-card a {
+                font-size: 11px;
+                padding: 5px 12px;
+            }
+
+            .book-grid {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .book-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <h3>Electronics & Communication Engineering Catalogue</h3>
+        <div class="book-grid">
+            <div class="book-card">
+                <h4>Electronic Devices and Circuit Theory</h4>
+                <p>Author: Robert L. Boylestad</p>
+                <p>Price: ₹750</p>
+                <a href="#">View Details</a>
+            </div>
+            <div class="book-card">
+                <h4>Signals and Systems</h4>
+                <p>Author: Alan V. Oppenheim</p>
+                <p>Price: ₹680</p>
+                <a href="#">View Details</a>
+            </div>
+            <div class="book-card">
+                <h4>Digital Signal Processing</h4>
+                <p>Author: John G. Proakis</p>
+                <p>Price: ₹800</p>
+                <a href="#">View Details</a>
+            </div>
+            <div class="book-card">
+                <h4>Communication Systems</h4>
+                <p>Author: Simon Haykin</p>
+                <p>Price: ₹780</p>
+                <a href="#">View Details</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

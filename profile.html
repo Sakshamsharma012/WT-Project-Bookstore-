@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saksham Sharma Resume</title>
+  <style>
+    body {
+      font-family: 'Verdana', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #1a1a1a, #4d4d4d);
+      color: #d3d3d3;
+      text-align: left;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px 0 30px 30px;
+      padding: 15px;
+    }
+
+    /* Header */
+    .header {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: slideIn 1s ease-in-out;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-family: 'Verdana', sans-serif;
+      font-size: 28px;
+      font-weight: normal;
+      color: #ffffff;
+    }
+
+    .title p {
+      margin: 8px 0;
+      font-family: 'Verdana', sans-serif;
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+
+    /* Info */
+    .pinfo {
+      margin: 15px 0;
+      font-family: 'Verdana', sans-serif;
+      font-size: 13px;
+      color: #d3d3d3;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      animation: slideInUp 1.2s ease;
+    }
+
+    .pinfo span {
+      display: none;
+    }
+
+    /* Sections */
+    section {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      margin: 15px 0;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: slideInUp 1.2s ease;
+    }
+
+    section h2 {
+      margin-top: 0;
+      font-family: 'Verdana', sans-serif;
+      font-size: 20px;
+      font-weight: normal;
+      color: #ffffff;
+      border-left: 4px solid #d3d3d3;
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      margin: 8px 0 4px;
+      font-family: 'Verdana', sans-serif;
+      font-size: 16px;
+      font-weight: normal;
+      color: #d3d3d3;
+    }
+
+    ul {
+      margin: 6px 0 12px 20px;
+      font-family: 'Verdana', sans-serif;
+      color: #d3d3d3;
+      font-size: 14px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-family: 'Verdana', sans-serif;
+      color: #d3d3d3;
+      font-size: 14px;
+    }
+
+    /* Animations */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hover effect for sections */
+    section:hover {
+      transform: translateY(-3px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="title">
+        <h1>Saksham Sharma</h1>
+        <p>Student at Anurag University</p>
+      </div>
+    </div>
+
+    <!-- Personal Info -->
+    <div class="pinfo">
+      Hyderabad
+      9392818147
+      23eg110c53@anurag.edu.in
+    </div>
+
+    <!-- Education -->
+    <section>
+      <h2>Education</h2>
+      <h3>Schooling</h3>
+      <p>1-10th - Sarathi School<br> 11-12th - Sri Chaitanya College</p>
+      <h3>Engineering</h3>
+      <p>B.Tech, Computer Science Engineering (Data Science), Anurag University</p>
+    </section>
+
+    <!-- Technical Skills -->
+    <section>
+      <h2>Technical Skills</h2>
+      <h3>Languages</h3>
+      <p>C, Python, Java, SQL</p>
+      <h3>Tools / Libraries</h3>
+      <p>Huggingface, Docker</p>
+      <h3>Web / OS</h3>
+      <p>JavaScript, HTML, CSS</p>
+      <h3>DB / Cloud</h3>
+      <p>Oracle</p>
+      <h3>Design Tools</h3>
+      <p>Adobe After Effects, Adobe Premiere Pro, Adobe Photoshop, Blender</p>
+    </section>
+
+    <!-- Experiences -->
+    <section>
+      <h2>Experiences</h2>
+      <h3>Hive Social Media Team – Anurag University</h3>
+      <p><strong>Video Editor</strong></p>
+      <ul>
+        <li>Edited reels, event highlights, and promotional content for campus social media.</li>
+        <li>Collaborated with the Hive team to boost student engagement online.</li>
+        <li>Applied Adobe Premiere Pro and After Effects to deliver storytelling-driven edits.</li>
+      </ul>
+    </section>
+
+    <!-- Projects -->
+    <section>
+      <h2>Projects</h2>
+      <h3>Anurag University Clone</h3>
+      <ul>
+        <li>Developed a functional clone of Anurag University’s website using HTML, CSS, and JavaScript.</li>
+        <li>Implemented responsive layouts with animations and video backgrounds.</li>
+      </ul>
+
+      <h3>Python Gaming Hub</h3>
+      <ul>
+        <li>Built a collection of mini-games including Tic Tac Toe and Snake using Tkinter & Pygame.</li>
+        <li>Integrated Flask & SocketIO for live multiplayer gameplay, with real-time access enabled using ngrok tunneling.</li>
+      </ul>
+
+      <h3>Client-Server Chat Application</h3>
+      <ul>
+        <li>Developed a chat system in Java with client-server architecture.</li>
+        <li>Explored socket programming and multi-threading for concurrent client connections.</li>
+      </ul>
+      <h3>Smart India Hackathon (SIH) – AI-Powered Student Assistance Chatbot</h3>
+      <ul>
+        <li>Developed an AI-powered chatbot for the Department of Technical Education, Government of Rajasthan.</li>
+        <li>Implemented Natural Language Processing (NLP) for accurate query handling, with plans for multilingual (English/Hindi) support.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

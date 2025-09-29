@@ -1,0 +1,138 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+</script>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Book Haven Sidebar</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Verdana', sans-serif;
+            background: linear-gradient(to bottom, #1a1a1a, #4d4d4d);
+            color: #d3d3d3;
+            text-align: left;
+        }
+
+        .sidebar {
+            background: linear-gradient(to bottom, #1a1a1a, #4d4d4d);
+            padding: 20px;
+            height: 100%;
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+
+        .sidebar li {
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d3d3d3;
+            text-decoration: none;
+            font-family: 'Verdana', sans-serif;
+            font-size: 14px;
+            font-weight: normal;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .sidebar a::before {
+            content: none;
+        }
+
+        .sidebar a:focus {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                padding: 15px;
+            }
+
+            .sidebar a {
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <nav aria-label="Book Categories">
+            <ul>
+                <li><a href="cse.html" target="showframe">CSE</a></li>
+                <li><a href="ece.html" target="showframe">ECE</a></li>
+                <li><a href="eee.html" target="showframe">EEE</a></li>
+                <li><a href="mech.html" target="showframe">MECH</a></li>
+                <li><a href="chem.html" target="showframe">CHEM</a></li>
+                <li><a href="it.html" target="showframe">IT</a></li>
+                <li><a href="civil.html" target="showframe">CIVIL</a></li>
+            </ul>
+        </nav>
+    </div>
+</body>
+</html>

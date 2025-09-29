@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Result Analysis - Book Haven</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Verdana', sans-serif;
+      background: linear-gradient(to bottom, #1a1a1a, #4d4d4d);
+      color: #d3d3d3;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .result-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 650px;
+      width: 100%;
+      margin-left: 20px;
+      animation: slideIn 0.8s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(-20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    h2 {
+      font-family: 'Verdana', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      font-weight: normal;
+      text-align: left;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      font-family: 'Verdana', sans-serif;
+      font-weight: normal;
+      margin-bottom: 0.3rem;
+      display: block;
+      color: #d3d3d3;
+      font-size: 14px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #d3d3d3;
+      font-family: 'Verdana', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+
+    input[type="number"]:focus {
+      border-color: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    button {
+      display: block;
+      margin: 1.5rem 0;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #d3d3d3;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-family: 'Verdana', sans-serif;
+      font-weight: normal;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .results-box {
+      margin-top: 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 5px solid #d3d3d3;
+      border-radius: 6px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .results-box p {
+      margin: 0.5rem 0;
+      font-family: 'Verdana', sans-serif;
+      font-weight: normal;
+      color: #d3d3d3;
+      font-size: 14px;
+    }
+
+    .results-box span {
+      float: right;
+      color: #ffffff;
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+  <div class="result-card">
+    <h2>Result Analysis</h2>
+    <form name="form1">
+      <div class="form-grid">
+        <div>
+          <label>Web Technologies</label>
+          <input type="number" name="wt" placeholder="Enter marks">
+        </div>
+        <div>
+          <label>Computer Graphics</label>
+          <input type="number" name="cg" placeholder="Enter marks">
+        </div>
+        <div>
+          <label>Software Testing</label>
+          <input type="number" name="stm" placeholder="Enter marks">
+        </div>
+      </div>
+      <button type="button" onclick="calc()">Calculate</button>
+
+      <div class="results-box">
+        <p>Total: <span id="total">-</span></p>
+        <p>Average: <span id="average">-</span></p>
+        <p>Result: <span id="result">-</span></p>
+        <p>Grade: <span id="grade">-</span></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function calc() {
+      let m1 = parseInt(document.form1.wt.value) || 0;
+      let m2 = parseInt(document.form1.cg.value) || 0;
+      let m3 = parseInt(document.form1.stm.value) || 0;
+      let total = m1 + m2 + m3;
+      let avg = total / 3;
+      let result = "", grade = "";
+
+      if (avg >= 70 && m1 >= 40 && m2 >= 40 && m3 >= 40) {
+        result = "Distinction"; grade = "A+";
+      } else if (avg >= 60) {
+        result = "First Class"; grade = "A";
+      } else if (avg >= 50) {
+        result = "Second Class"; grade = "B";
+      } else if (avg >= 40) {
+        result = "Pass"; grade = "C";
+      } else {
+        result = "Fail"; grade = "D";
+      }
+
+      document.getElementById("total").textContent = total;
+      document.getElementById("average").textContent = avg.toFixed(2);
+      document.getElementById("result").textContent = result;
+      document.getElementById("grade").textContent = grade;
+    }
+  </script>
+</body>
+</html>
